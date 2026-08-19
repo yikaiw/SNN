@@ -1,3 +1,5 @@
+
+
 # Sub-bit Neural Networks: Learning to Compress and Accelerate Binary Neural Networks
 By Yikai Wang, Yi Yang, Fuchun Sun, Anbang Yao.
 
@@ -24,7 +26,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 python train.py --data=path/to/ILSVRC2012/  --batch
 
 (2) Step2:  binarizing weights + activations,
 * Change directory to `./step2`,
-* Create new folder `./models` and copy `checkpoint_ba.pth.tar` (obtained from Step1) to `./models`,
+* Create new folder `./models` and copy `checkpoint_ba.pth.tar` (obtained from Step1; if you trained Step1, rename `model_best.pth.tar` or `checkpoint.pth.tar` to this name) to `./models`,
 * Run the folowing script,
 ```
 CUDA_VISIBLE_DEVICES=0,1,2,3 python train.py --data=path/to/ILSVRC2012/  --batch_size=512 --learning_rate=1e-3 --epochs=256 --weight_decay=0 --bit-num=5
